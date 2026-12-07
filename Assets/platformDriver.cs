@@ -6,6 +6,7 @@ public class platformDriver : MonoBehaviour
 {
     [SerializeField] private bool isDragging;
     [SerializeField] private bool CanDrag;
+    //float Scroll = Input.mouseScrollDelta;
 
     private SpriteRenderer spriteRenderer;
 
@@ -46,6 +47,14 @@ public class platformDriver : MonoBehaviour
             if (isDragging)
             {
                 transform.position = (Vector2)Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                
+                float Scroll = Mouse.current.scroll.ReadValue().y;
+                
+                if (Scroll != 0)
+                {
+                    transform.Rotate(0f, 0f,(45 * Scroll));
+                }
+                
             }
         }
     
