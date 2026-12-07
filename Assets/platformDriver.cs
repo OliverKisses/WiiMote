@@ -6,7 +6,6 @@ public class platformDriver : MonoBehaviour
 {
     [SerializeField] private bool isDragging;
     [SerializeField] private bool CanDrag;
-    //float Scroll = Input.mouseScrollDelta;
 
     private SpriteRenderer spriteRenderer;
 
