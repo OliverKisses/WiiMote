@@ -2,15 +2,25 @@ using UnityEngine;
 
 public class balltp : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float timer;
+    public GameObject Ball;
+    private GameObject currentBall;
+
     void Start()
     {
-        
+    
+        currentBall = Instantiate(Ball, transform.position, Quaternion.identity);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        timer++;
+
+        if (timer >= 2000)
+        {
+            Destroy(currentBall);
+            currentBall = Instantiate(Ball, transform.position, Quaternion.identity);
+            timer = 0;
+        }
     }
 }
