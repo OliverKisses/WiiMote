@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class teleport : MonoBehaviour
+public class MYBALLS : MonoBehaviour
 {
     public GameObject checkpoint;
 
